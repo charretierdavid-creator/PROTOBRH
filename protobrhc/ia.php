@@ -1,5 +1,5 @@
 <?php
-/* Version C 2.7 — 16/11/2026 · Julia : 1 à 200 salariés, formule Amundi et offres packagées CAA selon l'effectif ; prévoyance de la convention et conventions citées (2.6) ; santé (2.4) ; action « julia » (2.0) · historique : VERSIONS.md */
+/* Version C 3.1 — 12/12/2026 · gain fiscal du diagnostic et du Label RH expliqué en détail (actions « explique » et « julia ») quand le portail transmet gain_fiscal_explication ; C 2.7 : Julia : 1 à 200 salariés, formule Amundi et offres packagées CAA selon l'effectif ; prévoyance de la convention et conventions citées (2.6) ; santé (2.4) ; action « julia » (2.0) · historique : VERSIONS.md */
 /* ============================================================
    MOTEUR IA DU PARCOURS — version C du test A/B (protobrhc)
    ------------------------------------------------------------
@@ -139,6 +139,18 @@ $base = "Tu es l'IA du Portail Banque des Ressources Humaines (BRH) du Crédit A
       . "indicative, l'expert BRH de la Caisse régionale conseille et engage ; (5) ne révèle jamais si l'entreprise est cliente "
       . "du Crédit Agricole ; (6) tu réponds UNIQUEMENT par un objet JSON valide, au format demandé, sans texte autour.";
 
+/* C 3.1 : gain fiscal du diagnostic, souvent mal compris. Le portail transmet sa définition, un exemple chiffré
+   (augmentation de salaire au même net : coût, charges patronales, charges salariales, impôt), les hypothèses et le détail
+   par dispositif (gain_fiscal_explication, detail_simulation) : l'IA les explique sans calculer d'autres montants. */
+$gf = strpos($ctxJson, '"gain_fiscal_explication"') !== false;
+$consGf = "GAIN FISCAL : les DONNÉES contiennent gain_fiscal_explication (et detail_simulation) ; ce montant est souvent mal compris, explique-le en détail. "
+        . "1) Donne sa définition (definition) : ce qu'une augmentation de salaire apportant le même net coûterait en plus à l'entreprise, pour tous les salariés. "
+        . "2) Déroule l'exemple chiffré (exemple) : augmentation nette par salarié et pour tous, coût de cette augmentation pour l'entreprise, dont charges patronales, "
+        . "puis charges salariales et impôt sur le revenu, coût des dispositifs, gain fiscal. 3) Explique pourquoi (pourquoi, hypotheses). "
+        . "4) Pour chaque dispositif de detail_simulation, cite son coût par salarié, son net, l'augmentation au même net et son gain, avec ses prélèvements. "
+        . "Sur le Label RH (simulation_du_portail), la simulation porte seulement sur les offres que l'entreprise ne propose pas encore (offres_simulees) : dis-le, et ne présente pas les offres déjà en place comme un gain. "
+        . "Cite les montants tels quels, sans en calculer d'autres ; rappelle que ce sont des valeurs standard, à affiner dans le devis et à confirmer avec l'expert. ";
+
 switch ($action) {
   case 'inspire':
     $task = "TÂCHE : le dirigeant ne sait pas comment noter ses priorités RH. Inspire-le à partir du BENCHMARK fourni "
@@ -152,8 +164,9 @@ switch ($action) {
     $task = "TÂCHE : explique au dirigeant, en langage simple, l'estimation fournie (RESULTATS). Si un SCENARIO « et si » est fourni, "
           . "explique la différence entre « avant » et « après » en citant les deux montants fournis. Si une QUESTION est posée, réponds-y "
           . "en t'appuyant sur la base documentaire ; si la réponse n'y est pas, propose l'expert. "
+          . ($gf ? $consGf . "Dans ce cas, l'explication fait 120 à 220 mots (paragraphes séparés par \\n) et les points sont 3 à 5, un par dispositif si possible ; ces longueurs remplacent celles du format ci-dessous. " : '')
           . "Format : {\"explication\":\"60 à 110 mots\",\"points\":[\"3 points clés courts\"],\"vigilance\":\"1 point de vigilance tiré de la base documentaire, ou chaîne vide\"}";
-    $max = 550; $useKb = true; break;
+    $max = $gf ? 1000 : 550; $useKb = true; break;
   case 'preconise':
     $task = "TÂCHE : à partir du PROFIL, propose 2 à 3 pistes prioritaires en appliquant la GRILLE D'ORIENTATION, puis séquence-les dans le temps. "
           . "Ne repropose pas ce qui est déjà en place : propose de le compléter. De 1 à 200 salariés, la prochaine étape peut être le devis en ligne ; "
@@ -179,10 +192,11 @@ switch ($action) {
           . "CONVENTION PRÉVOYANCE : même règle pour CONTEXTE.convention_prevoyance (régime de branche, population couverte, exigences, part employeur, "
           . "capital décès) ; rappelle que la loi n'impose la prévoyance qu'aux cadres (1,50 % de la tranche A à la charge de l'employeur) et que le reste vient de la branche. "
           . "CONVENTIONS CITÉES : si CONTEXTE.conventions_citees est présent, réponds pour ces conventions avec la même règle (détails seulement si « confirmé »). "
+          . ($gf ? $consGf . "Si la question porte sur le gain fiscal ou l'estimation, ta réponse peut aller jusqu'à 220 mots. " : '')
           . "LIENS : choisis 0, 1 ou 2 identifiants dans LIENS_POSSIBLES, les plus utiles pour la suite, jamais la page en cours. "
           . "Format : {\"reponse\":\"60 à 150 mots, paragraphes courts séparés par \\n, **gras** autorisé\",\"points\":[\"0 à 3 points clés courts\"],"
           . "\"liens\":[\"identifiant\"],\"chiffres\":true|false (true si ta réponse cite un montant ou un taux)}";
-    $max = 600; $useKb = true; $temperature = 0.4; break;
+    $max = $gf ? 900 : 600; $useKb = true; $temperature = 0.4; break;
   default: /* synthese */
     $task = "TÂCHE : rédige pour l'expert BRH (ou le conseiller pro) de la Caisse régionale la synthèse du lead fourni, pour qu'il le reprenne "
           . "sans rien redemander au dirigeant. Pas de donnée personnelle. "

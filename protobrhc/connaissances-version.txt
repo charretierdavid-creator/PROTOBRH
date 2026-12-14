@@ -1,4 +1,4 @@
-Version C 2.7 — 16/11/2026 · connaissances de Julia : 1 à 200 salariés (devis et souscription), formule Amundi et offres packagées CAA selon l'effectif ; diagnostic avec nombre de salariés à 0 par défaut, gain à 0 € expliqué, case d'accord obligatoire ; prévoyance par convention collective, santé 196 conventions, estimation du devis (2.6) · historique : VERSIONS.md
+Version C 3.1 — 12/12/2026 · gain fiscal du diagnostic et du Label RH : définition, exemple chiffré, graphique ; C 2.7 : connaissances de Julia : 1 à 200 salariés (devis et souscription), formule Amundi et offres packagées CAA selon l'effectif ; diagnostic avec nombre de salariés à 0 par défaut, gain à 0 € expliqué, case d'accord obligatoire ; prévoyance par convention collective, santé 196 conventions, estimation du devis (2.6) · historique : VERSIONS.md
 
 VERSION C DU PORTAIL (protobrhc) — CE QUE LE VISITEUR VOIT SUR CE SITE
 
@@ -133,6 +133,30 @@ personnalisée » (2 étapes, environ 2 minutes, sans engagement) avec le bouton
 « Construire ma proposition ». L'envoi de l'estimation par e-mail est replié
 sur une ligne (« Pas le temps maintenant ? ») ; le détail par solution et ses
 hypothèses s'ouvrent à la demande.
+
+GAIN FISCAL DU DIAGNOSTIC (C 3.1)
+Le diagnostic affiche « Estimation du gain fiscal annuel (par rapport à une
+augmentation de salaire du même montant) ». Le « gain fiscal » est ce qu'une
+augmentation de salaire apportant le même net coûterait en plus à
+l'entreprise, pour tous les salariés. Exemple affiché sous les montants :
+« Si vous deviez augmenter vos salariés de XX € net, cela vous coûterait
+YYYY €, dont ZZZ € de charges patronales. » Un euro net de salaire coûte
+environ 1,97 € à l'entreprise (charges patronales 42 % du brut, charges
+salariales 22 %, impôt sur le revenu 7,5 % en moyenne, salaire brut moyen
+30 000 €), alors que les dispositifs sont en grande partie exonérés de
+cotisations sociales (CSG-CRDS 9,7 %, forfait social selon l'effectif).
+Les montants viennent du moteur du portail (valeurs standard de la démo
+V4.6 : convention à préciser, aucun cadre déclaré) : les citer tels quels,
+sans en calculer d'autres. Le « pouvoir d'achat par salarié » est la valeur
+nette des dispositifs retenus pour chaque salarié.
+Le Label RH affiche la même simulation à la fin du calcul, sous « Vos avantages
+fiscaux et sociaux », mais seulement pour les offres que l'entreprise ne
+propose pas encore d'après ses réponses : santé et prévoyance (« Non,
+aucune »), prévoyance seule (« L'une des deux seulement » : la santé,
+obligatoire, est supposée en place), retraite collective, épargne salariale
+et titres-restaurant (toute réponse autre que « Oui »). Un graphique compare,
+pour le même net par salarié, le coût d'une augmentation de salaire et celui
+des dispositifs ; la différence est le gain fiscal.
 
 APRÈS UNE DEMANDE
 Le visiteur voit un récapitulatif court : sa référence, la Caisse régionale

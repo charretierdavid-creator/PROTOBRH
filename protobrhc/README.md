@@ -5,6 +5,9 @@ _Version C 2.0 — 15/11/2026 · présentation de la C 2.0 · historique : VERSI
 Même principe que `protobrha/` et `protobrhb/` : ce dossier ne contient **que ce qui diffère** du socle `protobrh/`. La version C reprend le parcours **Standard** et y ajoute **Julia**, sans modifier les pages du socle.
 
 
+
+> **Version C 3.1 — 12/12/2026** : dans le diagnostic de l’accueil (parcours A « Priorité 4 besoins »), la simulation reprend les valeurs standard et les règles de calcul de la démo hors ligne V4.6. Le pavé « Estimation du gain fiscal annuel (par rapport à une augmentation de salaire du même montant) » compare chaque dispositif à une augmentation de salaire qui apporterait le même net au salarié ; « Comment lire votre gain fiscal ? » en donne la définition et un exemple chiffré ; « Voir le détail par dispositif » détaille les cinq offres (santé, prévoyance, pouvoir d’achat, épargne salariale, retraite). Un graphique compare, pour le même net, le coût d’une augmentation de salaire et celui des dispositifs. Le Label RH affiche la même simulation à la fin du calcul, sur les offres que le dirigeant ne propose pas encore. L’assistant IA (Mistral, `ia.php`) reçoit ces éléments pour expliquer le résultat dans le détail. Fabrication : `_source/construire.sh` (couche `simulation_v46.js`).
+
 ## Version C 3.0 (26/11/2026) : la démo V4.1 en ligne, accès ouvert
 
 `index.html` est la démo hors ligne V4.1 du test CSA (parcours A « Priorité 4 besoins » et B « Label RH », bandeau de choix, Mon dossier BRH), branchée sur les vrais services du serveur : `ia.php` (Julia, Mistral), `entreprise.php` (SIRET réel) et `lead.php` (demandes enregistrées avec le parcours `parcours_ab` A ou B). Les adresses sont de la forme `#/A/devis.html`. Les pages du socle appelées directement renvoient vers le même écran de l’accueil (`variante.js`) ; `?classique=1` garde l’ancienne version multi-pages pour contrôle.

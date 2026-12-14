@@ -1,4 +1,4 @@
-/* Version C 3.0 — 26/11/2026 · en ligne : la démo V4.1 (parcours A « 4 besoins » et B « Label RH ») devient l'accueil de protobrhc (index.html), branchée sur Mistral, le SIRET réel et lead.php ; accès ouvert sans mot de passe (acces.php) ; les pages appelées directement renvoient vers l'accueil · version 2.7 : diagnostic avec nombre de salariés à 0 par défaut et message si le gain serait de 0 €, case d'accord obligatoire (diag-effectif.js) ; devis de 1 à 200 salariés, formules Amundi et offres CAA selon l'effectif (offres-effectif.js) ; estimation du devis et études santé / prévoyance (2.6) · historique : VERSIONS.md */
+/* Version C 3.1 — 12/12/2026 · IAV 3.1 : simulation du diagnostic de l’accueil aux valeurs standard de la démo V4.6 (index.html, _source/simulation_v46.js) ; ce fichier ne change pas autrement. C 3.0 du 26/11/2026, en ligne : la démo V4.1 (parcours A « 4 besoins » et B « Label RH ») devient l'accueil de protobrhc (index.html), branchée sur Mistral, le SIRET réel et lead.php ; accès ouvert sans mot de passe (acces.php) ; les pages appelées directement renvoient vers l'accueil · version 2.7 : diagnostic avec nombre de salariés à 0 par défaut et message si le gain serait de 0 €, case d'accord obligatoire (diag-effectif.js) ; devis de 1 à 200 salariés, formules Amundi et offres CAA selon l'effectif (offres-effectif.js) ; estimation du devis et études santé / prévoyance (2.6) · historique : VERSIONS.md */
 /* Version C — protobrhc.monsitedetest.com : version Standard (socle protobrh/) + IA à chaque étape du parcours.
    Depuis la C 2.0, l'IA prend un seul visage : « Julia, votre assistante RH », en haut de chaque page
    (ia-julia.js). Elle explique, inspire et oriente ; le moteur du portail calcule ; l'expert BRH conseille et engage.
@@ -24,7 +24,7 @@
   } catch (e) {}
 })();
 (function(){
-  var V = 'C', IAV = '3.0';
+  var V = 'C', IAV = '3.1';
   window.BRH_VARIANTE = V;
   /* profil de la session AVANT le script de la page : le diagnostic réécrit brhProfil à son chargement
      (valeurs par défaut) ; la version C reprend ainsi ce que le dirigeant avait déjà indiqué ailleurs */
